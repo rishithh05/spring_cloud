@@ -13,8 +13,11 @@ public class EmployeeController {
     @Value("${employee.company}")
     private String company;
 
+    @Value("${company.environment}")
+    private String environment;
+
     @GetMapping("/employee")
     public String employee() {
-        return employeeName + " works at " + company;
+        return employeeName + " works at " + company + " - Environment: " + environment;
     }
 }

@@ -12,6 +12,7 @@
 
         <module>config-server</module>
         <module>employee-service</module>
+        <module>profile_repo</module>
     </modules>
 
     <properties>
