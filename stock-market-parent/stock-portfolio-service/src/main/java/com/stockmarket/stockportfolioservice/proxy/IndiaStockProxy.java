@@ -1,5 +1,3 @@
-
-
 package com.stockmarket.stockportfolioservice.proxy;
 
 import com.stockmarket.stockportfolioservice.model.Stock;

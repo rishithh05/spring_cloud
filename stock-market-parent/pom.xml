@@ -49,6 +49,7 @@
 		<module>india-stock-service</module>
 		<module>eureka-naming-server</module>
 		<module>stock-portfolio-service</module>
+		<module>api-gateway</module>
 	</modules>
 
 	<build>

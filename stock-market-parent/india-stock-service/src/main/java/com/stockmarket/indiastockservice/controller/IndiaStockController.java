@@ -9,9 +9,9 @@ import java.math.BigDecimal;
 
 @RestController
 public class IndiaStockController {
+
     @Value("${server.port}")
     private String port;
-
 
     @GetMapping("/stocks/india")
     public Stock getStock() {
