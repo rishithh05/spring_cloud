@@ -7,14 +7,17 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
-public class Stock {
+@NoArgsConstructor
+public class StockV2 {
 
     private String market;
     private String company;
     private String symbol;
     private BigDecimal price;
+    private String currency;
+    private String exchange;
+    private String sector;
     private String port;
 
 }

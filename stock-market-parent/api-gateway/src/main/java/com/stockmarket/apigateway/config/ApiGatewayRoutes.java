@@ -1,0 +1,30 @@
+package com.stockmarket.apigateway.config;
+
+import org.springframework.cloud.gateway.route.RouteLocator;
+import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class ApiGatewayRoutes {
+
+    @Bean
+    public RouteLocator customRoutes(RouteLocatorBuilder builder) {
+
+        return builder.routes()
+
+                .route("stock-v1", r -> r
+                        .path("/v1/us-stock")
+                        .filters(f -> f.rewritePath("/v1/us-stock", "/stocks/us/v1"))
+                        .uri("lb://US-STOCK-SERVICE"))
+
+                .route("stock-v2", r -> r
+                        .path("/v2/us-stock")
+                        .filters(f -> f.rewritePath("/v2/us-stock", "/stocks/us/v2"))
+                        .uri("lb://US-STOCK-SERVICE"))
+
+                .build();
+
+    }
+
+}
