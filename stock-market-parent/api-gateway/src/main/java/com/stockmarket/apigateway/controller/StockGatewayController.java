@@ -2,6 +2,7 @@ package com.stockmarket.apigateway.controller;
 
 import java.util.Random;
 
+import com.stockmarket.apigateway.Response.AggregateStockResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -18,37 +19,27 @@ public class StockGatewayController {
     }
 
     @GetMapping("/stock")
-    public Mono<String> getStock() {
+    public Mono<AggregateStockResponse> getStock() {
 
-        Random random = new Random();
-
-        boolean usStock = random.nextBoolean();
-
-        String serviceName;
-        String endpoint;
-
-        if (usStock) {
-
-            serviceName = "US-STOCK-SERVICE";
-            endpoint = "/stocks/us";
-
-            System.out.println("Routing to US Stock Service");
-
-        } else {
-
-            serviceName = "INDIA-STOCK-SERVICE";
-            endpoint = "/stocks/india";
-
-            System.out.println("Routing to India Stock Service");
-        }
-
-        return webClientBuilder
+        Mono<Object> usStock = webClientBuilder
                 .build()
                 .get()
-                .uri("http://" + serviceName + endpoint)
+                .uri("http://US-STOCK-SERVICE/stocks/us")
                 .retrieve()
-                .bodyToMono(String.class);
+                .bodyToMono(Object.class);
 
+        Mono<Object> indiaStock = webClientBuilder
+                .build()
+                .get()
+                .uri("http://INDIA-STOCK-SERVICE/stocks/india")
+                .retrieve()
+                .bodyToMono(Object.class);
+
+        return Mono.zip(usStock, indiaStock)
+                .map(tuple -> new AggregateStockResponse(
+                        tuple.getT1(),
+                        tuple.getT2()
+                ));
     }
 
 }
