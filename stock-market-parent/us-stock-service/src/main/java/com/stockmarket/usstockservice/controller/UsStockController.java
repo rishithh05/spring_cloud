@@ -3,6 +3,7 @@ package com.stockmarket.usstockservice.controller;
 import com.stockmarket.usstockservice.model.Stock;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
@@ -13,7 +14,10 @@ public class UsStockController {
     private String port;
 
     @GetMapping("/stocks/us")
-    public Stock getStock() {
+    public Stock getStock(
+            @RequestHeader("X-Gateway-Name") String gatewayName) {
+
+        System.out.println(gatewayName);
 
         return new Stock(
                 "US",
@@ -22,7 +26,5 @@ public class UsStockController {
                 new BigDecimal("210.55"),
                 port
         );
-
     }
-
 }
