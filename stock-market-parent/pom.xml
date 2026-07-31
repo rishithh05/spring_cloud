@@ -50,6 +50,7 @@
 		<module>eureka-naming-server</module>
 		<module>stock-portfolio-service</module>
 		<module>api-gateway</module>
+		<module>shipping-service</module>
 	</modules>
 
 	<build>
