@@ -13,14 +13,48 @@ public class ApiGatewayRoutes {
 
         return builder.routes()
 
-                .route("stock-v1", r -> r
+                // URL
+
+                .route("url-v1", r -> r
                         .path("/v1/us-stock")
                         .filters(f -> f.rewritePath("/v1/us-stock", "/stocks/us/v1"))
                         .uri("lb://US-STOCK-SERVICE"))
 
-                .route("stock-v2", r -> r
+                .route("url-v2", r -> r
                         .path("/v2/us-stock")
                         .filters(f -> f.rewritePath("/v2/us-stock", "/stocks/us/v2"))
+                        .uri("lb://US-STOCK-SERVICE"))
+
+                // Header
+
+                .route("header-v1", r -> r
+                        .path("/stocks/us")
+                        .and()
+                        .header("API-Version", "1")
+                        .filters(f -> f.rewritePath("/stocks/us", "/stocks/us/v1"))
+                        .uri("lb://US-STOCK-SERVICE"))
+
+                .route("header-v2", r -> r
+                        .path("/stocks/us")
+                        .and()
+                        .header("API-Version", "2")
+                        .filters(f -> f.rewritePath("/stocks/us", "/stocks/us/v2"))
+                        .uri("lb://US-STOCK-SERVICE"))
+
+                // Query
+
+                .route("query-v1", r -> r
+                        .path("/stocks/us")
+                        .and()
+                        .query("version", "1")
+                        .filters(f -> f.rewritePath("/stocks/us", "/stocks/us/v1"))
+                        .uri("lb://US-STOCK-SERVICE"))
+
+                .route("query-v2", r -> r
+                        .path("/stocks/us")
+                        .and()
+                        .query("version", "2")
+                        .filters(f -> f.rewritePath("/stocks/us", "/stocks/us/v2"))
                         .uri("lb://US-STOCK-SERVICE"))
 
                 .build();
