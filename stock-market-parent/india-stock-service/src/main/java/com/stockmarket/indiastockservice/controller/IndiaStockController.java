@@ -16,9 +16,16 @@ public class IndiaStockController {
 
     @GetMapping("/stocks/india")
     public Stock getStock(
-            @RequestHeader("X-Gateway-Name") String gatewayName) {
+            @RequestHeader("X-Gateway-Name") String gatewayName,
+            @RequestHeader("X-Forwarded-For") String clientIp,
+            @RequestHeader("X-Application") String application,
+            @RequestHeader("X-Environment") String environment) {
 
-        System.out.println(gatewayName);
+        System.out.println("Gateway : " + gatewayName);
+        System.out.println("Client IP : " + clientIp);
+        System.out.println("Application : " + application);
+        System.out.println("Environment : " + environment);
+
         return new Stock(
                 "India",
                 "Reliance Industries",
