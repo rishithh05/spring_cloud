@@ -13,7 +13,7 @@ public class ApiGatewayRoutes {
 
         return builder.routes()
 
-                // URL
+                 //URL
 
                 .route("url-v1", r -> r
                         .path("/v1/us-stock")
@@ -56,6 +56,19 @@ public class ApiGatewayRoutes {
                         .query("version", "2")
                         .filters(f -> f.rewritePath("/stocks/us", "/stocks/us/v2"))
                         .uri("lb://US-STOCK-SERVICE"))
+
+                //lb
+
+//                .route("us-stock-lb", r -> r
+//                        .path("/lb/stocks/us")
+//                        .filters(f -> f.rewritePath("/lb/stocks/us", "/stocks/us/v1"))
+//                        .uri("lb://US-STOCK-SERVICE"))
+//
+//                // http:
+//                .route("us-stock-http", r -> r
+//                        .path("/http/stocks/us")
+//                        .filters(f -> f.rewritePath("/http/stocks/us", "/stocks/us/v1"))
+//                        .uri("http://localhost:8081"))
 
                 .build();
 
