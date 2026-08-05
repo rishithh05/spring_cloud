@@ -13,20 +13,38 @@ public class UsStockController {
     @Value("${server.port}")
     private String port;
 
+    private int count = 0;
+
     @GetMapping("/stocks/us")
     public Stock getStock() {
 
-        System.out.println("=================================");
-        System.out.println("US Stock Service Request Received");
-        System.out.println("Returning Stock Details");
-        System.out.println("=================================");
+        count++;
+
+        System.out.println();
+        System.out.println("Attempt : " + count);
+
+        if (count <= 2) {
+
+            System.out.println("Simulating Temporary Failure");
+
+            throw new RuntimeException("Temporary Failure");
+
+        }
+
+        System.out.println("Returning Successful Response");
+
+        count = 0;
 
         return new Stock(
+
                 "US",
                 "Apple",
                 "AAPL",
                 new BigDecimal("210.55"),
                 port
+
         );
+
     }
+
 }

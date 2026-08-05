@@ -1,5 +1,6 @@
 package com.stockmarket.apigateway.config;
 
+import org.springframework.http.HttpMethod;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
@@ -9,28 +10,26 @@ import org.springframework.context.annotation.Configuration;
 public class ApiGatewayRoutes {
 
     @Bean
-    public RouteLocator customRoutes(RouteLocatorBuilder builder) {
+    public RouteLocator retryRoutes(RouteLocatorBuilder builder) {
 
         return builder.routes()
 
-                .route("us-stock-service", r -> r
+                .route("us-stock-retry", r -> r
+
                         .path("/stocks/us")
 
-                        .filters(f -> f
+                        .filters(f -> f.retry(config -> config
 
-                                // Circuit Breaker
-                                .circuitBreaker(config -> config
+                                .setRetries(2)
 
-                                        // Circuit Breaker Name
-                                        .setName("us-stock")
+                                .setMethods(HttpMethod.GET)
 
-                                        // Fallback URL
-                                        .setFallbackUri("forward:/fallback/us-stock")
-                                )
-                        )
+                        ))
 
                         .uri("lb://US-STOCK-SERVICE"))
 
                 .build();
+
     }
+
 }
