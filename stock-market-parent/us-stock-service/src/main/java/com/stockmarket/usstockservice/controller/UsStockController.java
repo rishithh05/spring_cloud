@@ -9,11 +9,17 @@ import java.math.BigDecimal;
 
 @RestController
 public class UsStockController {
+
     @Value("${server.port}")
     private String port;
 
     @GetMapping("/stocks/us")
     public Stock getStock() {
+
+        System.out.println("=================================");
+        System.out.println("US Stock Service Request Received");
+        System.out.println("Returning Stock Details");
+        System.out.println("=================================");
 
         return new Stock(
                 "US",
@@ -22,7 +28,5 @@ public class UsStockController {
                 new BigDecimal("210.55"),
                 port
         );
-
     }
-
 }
