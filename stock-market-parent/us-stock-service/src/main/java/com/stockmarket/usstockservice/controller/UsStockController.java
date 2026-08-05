@@ -16,33 +16,24 @@ public class UsStockController {
     private int count = 0;
 
     @GetMapping("/stocks/us")
-    public Stock getStock() {
-
-        count++;
+    public Stock getStock() throws Exception {
 
         System.out.println();
-        System.out.println("Attempt : " + count);
+        System.out.println("==================================");
+        System.out.println("US Stock Service Request Received");
+        System.out.println("Sleeping for 5 seconds...");
+        System.out.println("==================================");
 
-        if (count <= 2) {
+        Thread.sleep(5000);
 
-            System.out.println("Simulating Temporary Failure");
-
-            throw new RuntimeException("Temporary Failure");
-
-        }
-
-        System.out.println("Returning Successful Response");
-
-        count = 0;
+        System.out.println("Returning Response");
 
         return new Stock(
-
                 "US",
                 "Apple",
                 "AAPL",
                 new BigDecimal("210.55"),
                 port
-
         );
 
     }

@@ -1,4 +1,5 @@
 package com.stockmarket.apigateway.controller;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -9,12 +10,12 @@ public class FallbackController {
     public String fallback() {
 
         System.out.println();
-        System.out.println("******** FALLBACK EXECUTED ********");
-        System.out.println("Returning fallback response");
-        System.out.println("***********************************");
+        System.out.println("============== TIMEOUT ==============");
+        System.out.println("Returning Fallback Response");
+        System.out.println("=====================================");
         System.out.println();
 
-        return "US Stock Service is temporarily unavailable. Please try again later.";
+        return "US Stock Service timed out. Please try again later.";
 
     }
 
