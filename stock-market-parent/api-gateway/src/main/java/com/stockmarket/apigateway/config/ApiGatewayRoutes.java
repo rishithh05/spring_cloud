@@ -9,30 +9,14 @@ import org.springframework.context.annotation.Configuration;
 public class ApiGatewayRoutes {
 
     @Bean
-    public RouteLocator timeLimiterRoutes(RouteLocatorBuilder builder) {
+    public RouteLocator routes(RouteLocatorBuilder builder) {
 
         return builder.routes()
 
-                .route("us-stock-time-limiter", r -> r
-
+                .route("bulkhead-route", r -> r
                         .path("/stocks/us")
-
-                        .filters(f -> f
-
-                                .circuitBreaker(config -> config
-
-                                        // TimeLimiter uses the CircuitBreaker filter
-                                        .setName("us-stock")
-
-                                        .setFallbackUri("forward:/fallback/us-stock")
-
-                                )
-                        )
-
                         .uri("lb://US-STOCK-SERVICE"))
 
                 .build();
-
     }
-
 }
